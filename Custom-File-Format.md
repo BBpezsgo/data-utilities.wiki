@@ -1,4 +1,6 @@
 # Custom File Format
+
+## Syntax
 Here is an example of what the file format looks like:
 ```
 SomeField: Valuevalue
@@ -13,9 +15,11 @@ AnotherList: [ { field: yes } no ]
 ```
 I don't know what else to say about the syntax. I've talked enough. Next:
 
+## Parse
 To parse it, use the `DataUtilities.ReadableFileFormat.Parser.Parse(string data)` static method.
 You will get back a value of type `Value`.
 
+## Nodes
 There is the cleaned definition of the `Value` struct:
 ```cs
 struct Value
@@ -87,3 +91,43 @@ struct Value
 }
 
 ```
+Ugh where should I start... So..
+A `Value` has a `Type` field, which defines the type of the `Value`: object, meaning it has child elements, or literal, meaning it has only a text value.
+
+### Literal Node
+You can get its text content with the `String` property.
+If you don't want text, you can use the following properties so that the text content is automatically converted according to your needs:
+- `Int`
+> This returns a numeric value of type `int', or `null` if the text content cannot be converted to int.
+- `Float`
+> This returns a numeric value of type `float', or `null` if the text content cannot be converted to float.
+- `Bool`
+> This returns a value of type `bool`, or `null` if the text content cannot be converted to bool.
+> Here is the text-to-bool conversion look-up table:
+> |String|Bool|
+> |---|---|
+> |"true"|true|
+> |"false"|false|
+> |"yes"|true|
+> |"no"|false|
+> |"1"|true|
+> |"0"|false|
+>
+> Whitespace characters are trimmed from the ends of the text content (`string.Trim()`) and converted to lowercase (`string.ToLower()`) before searching for the appropriate value.
+
+### Object Node
+You can use the indexer to retrieve one of the child elements by name.
+
+If the object looks like a list, you can retrieve the value of the list with the `Array` property.
+An object is a list if the object has a child element named "Length" (which contains an integer) and as many child elements named numbers and numbered from 0 to Length. If even one of these is not met, the `Array` property will return `null`.
+
+You can retrieve the child elements not only with the indexer: you can also use the following methods:
+- `TryGetNode(string name, out Value value)`
+> If the child element exists, it returns `true`, otherwise it returns `false`.
+- `TryGetNode(string name)`
+> If the child element exists, it returns the child element, otherwise it returns `null`.
+
+You can check if a certain child element exists with the `Has(string name)` method, which returns true if the child element exists, and false otherwise.
+
+### Combine Nodes
+You can merge two nodes with the `Combine` method.
