@@ -1,0 +1,47 @@
+The whole thing is based on System.BitConverter, it converts the simplest data types like int, short, float, etc.
+
+# Serialization
+To serialize a data structure, create an instance of the `DataUtilities.Serializer.Serializer` class.
+## Basic serialization
+You can use the following methods to serialize base types:
+- `Serialize(int v)`
+- `Serialize(float v)`
+- `Serialize(double v)`
+- `Serialize(short v)`
+> After converting the numeric types into a byte array, if the current system stores the bytes in Little-endian order (`System.BitConverter.IsLittleEndian`), the array is reversed to be cross-platform.
+- `Serialize(char v)`
+- `Serialize(bool v)`
+- `Serialize(byte v)`
+- `Serialize(string v)`
+> String serialization is slightly optimized as follows: If the string contains characters that cannot be written in 1 byte, then the characters are automatically stored in 2 bytes, otherwise all characters are stored in 1 byte. An extra byte is placed between the length of the text and its content to determine the size of the characters. After the string is serialized it looks something like this: `[4 bytes - length][1 byte - character length][the characters]`
+
+You can create fancier code using the following method:
+- `Serialize<T>(T v)`
+
+## Object serialization
+You can use the following methods to serialize user-defined data structures:
+- `SerializeObject<T>(ISerializable<T> v)`
+> Idk why this method exists:
+- `Serialize<T>(T v, Action<Serializer, T> callback)`
+
+## Array serialization
+You can use the following methods to serialize arrays:
+- `Serialize<T>(T[] v, INTEGER_TYPE length)`
+- `Serialize<T>(T[][] v, INTEGER_TYPE length)`
+- `Serialize<T>(T[][][] v, INTEGER_TYPE length)`
+- `Serialize<T>(T[][][] v, INTEGER_TYPE length)`
+
+The `INTEGER_TYPE` enum determines how many bytes the length should be stored in. Defaults to `INTEGER_TYPE.INT32`.
+
+You can use the following method to serialize arrays of any type:
+- `SerializeArray<T>(T[] v, System.Action<Serializer, T> callback)`
+
+The `callback` is called for each element, so you can serialize the elements however you like.
+
+You can use the following method to serialize arrays of user-defined data structures:
+- `SerializeObjects<T>(ISerializable<T>[] v)`
+
+## Dictionary serialization
+You can use the following methods to serialize `System.Collections.Generic.Dictionary`:
+- `Serialize<TKey, TValue>(Dictionary<TKey, TValue> v)`
+- `Serialize<TKey, TValue>(Dictionary<TKey, TValue> v, Action<Serializer, TValue> valueSerializer)`
