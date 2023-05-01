@@ -1,4 +1,4 @@
-The whole thing is based on [System.BitConverter.GetBytes](https://learn.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes).
+The whole thing is based on [`System.BitConverter.GetBytes`](https://learn.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes).
 
 # Serialization
 To serialize a data structure, create an instance of the `DataUtilities.Serializer.Serializer` class.
@@ -8,7 +8,7 @@ You can use the following methods to serialize base types:
 - `Serialize(float v)`
 - `Serialize(double v)`
 - `Serialize(short v)`
-> After converting the numeric types into a byte array, if the current system stores the bytes in Little-endian order (`System.BitConverter.IsLittleEndian`), the array is reversed to be cross-platform.
+> After converting the numeric types into a byte array, if the current system stores the bytes in Little-endian order ([`System.BitConverter.IsLittleEndian`](https://learn.microsoft.com/en-us/dotnet/api/system.bitconverter.islittleendian)), the array is reversed to be cross-platform.
 - `Serialize(char v)`
 - `Serialize(bool v)`
 - `Serialize(byte v)`
@@ -34,6 +34,14 @@ You can use the following methods to serialize arrays:
 - `Serialize<T>(T[][][] v, INTEGER_TYPE length)`
 
 The `INTEGER_TYPE` enum determines how many bytes the length should be stored in. Defaults to `INTEGER_TYPE.INT32`.
+```cs
+enum INTEGER_TYPE
+{
+  INT8,
+  INT16,
+  INT32,
+}
+```
 
 `T` cannot be other than what is defined in [Supported generic types](https://github.com/BBpezsgo/data-utilities/wiki/Data-Serialization/_edit#supported-generic-types).
 
