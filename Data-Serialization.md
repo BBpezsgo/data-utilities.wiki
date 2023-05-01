@@ -1,4 +1,4 @@
-The whole thing is based on System.BitConverter, it converts the simplest data types like int, short, float, etc.
+The whole thing is based on [System.BitConverter.GetBytes](https://learn.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes).
 
 # Serialization
 To serialize a data structure, create an instance of the `DataUtilities.Serializer.Serializer` class.
