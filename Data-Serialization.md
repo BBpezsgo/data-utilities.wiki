@@ -18,6 +18,8 @@ You can use the following methods to serialize base types:
 You can create fancier code using the following method:
 - `Serialize<T>(T v)`
 
+`T` cannot be other than what is defined in [Supported generic types](https://github.com/BBpezsgo/data-utilities/wiki/Data-Serialization/_edit#supported-generic-types).
+
 ## Object serialization
 You can use the following methods to serialize user-defined data structures:
 - `SerializeObject<T>(ISerializable<T> v)`
@@ -33,6 +35,8 @@ You can use the following methods to serialize arrays:
 
 The `INTEGER_TYPE` enum determines how many bytes the length should be stored in. Defaults to `INTEGER_TYPE.INT32`.
 
+`T` cannot be other than what is defined in [Supported generic types](https://github.com/BBpezsgo/data-utilities/wiki/Data-Serialization/_edit#supported-generic-types).
+
 You can use the following method to serialize arrays of any type:
 - `SerializeArray<T>(T[] v, System.Action<Serializer, T> callback)`
 
@@ -45,3 +49,18 @@ You can use the following method to serialize arrays of user-defined data struct
 You can use the following methods to serialize `System.Collections.Generic.Dictionary`:
 - `Serialize<TKey, TValue>(Dictionary<TKey, TValue> v)`
 - `Serialize<TKey, TValue>(Dictionary<TKey, TValue> v, Action<Serializer, TValue> valueSerializer)`
+
+`TKey` and `TValue` cannot be other than what is defined in [Supported generic types](https://github.com/BBpezsgo/data-utilities/wiki/Data-Serialization/_edit#supported-generic-types).
+
+## Supported generic types:
+
+Supported TKey and TValue types:
+- `int`
+- `float`
+- `bool`
+- `byte`
+- `short`
+- `char`
+- `string`
+- `double`
+- `ReadableFileFormat.Value`
