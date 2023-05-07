@@ -38,6 +38,9 @@ struct Value
   // Returns the array equivalent of the object value, or null if the node has no child named "Length", or an IndexOutOfRange exception occur.
   public Value[] Array { ... }
 
+  public bool IsNull { ... }
+  public bool IsEmpty { ... }
+
   public Value this[string name] { ... }
   public Value this[params string[] names] { ... }
   public Value this[int name] { ... }
@@ -88,6 +91,10 @@ struct Value
   public static void Combine(Dictionary<string, Value> a, Dictionary<string, Value> b, CombineOptions flags = DefaultCombineOptions) { ... }
 
   public Location Location { ... }
+
+  public IReadOnlyCollection<string> ChildNames { ... }
+
+  public T Deserialize<T>() where T : IDeserializableText { ... }
 }
 
 ```
