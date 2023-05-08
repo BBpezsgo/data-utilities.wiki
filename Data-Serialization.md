@@ -22,15 +22,15 @@ You can use the following methods to serialize base types:
 
 ## Object serialization
 You can use the following methods to serialize user-defined data structures:
-- `SerializeObject<T>(ISerializable<T> v)`
+- `Serialize<T>(ISerializable<T> v)`
 > Idk why this method exists:
 - `Serialize<T>(T v, Action<Serializer, T> callback)`
 
 ## Array serialization
 You can use the following methods to serialize arrays:
-- `SerializeArray<T>(T[] v, INTEGER_TYPE length)`
-- `SerializeArray<T>(T[][] v, INTEGER_TYPE length)`
-- `SerializeArray<T>(T[][][] v, INTEGER_TYPE length)`
+- `Serialize<T>(T[] v, INTEGER_TYPE length)`
+- `Serialize<T>(T[][] v, INTEGER_TYPE length)`
+- `Serialize<T>(T[][][] v, INTEGER_TYPE length)`
 
 The `INTEGER_TYPE` enum determines how many bytes the length should be stored in. Defaults to `INTEGER_TYPE.INT32`.
 ```cs
@@ -45,12 +45,12 @@ enum INTEGER_TYPE
 `T` cannot be other than what is defined in [Supported generic types](https://github.com/BBpezsgo/data-utilities/wiki/Data-Serialization/_edit#supported-generic-types).
 
 You can use the following method to serialize arrays of any type:
-- `SerializeArray<T>(T[] v, System.Action<Serializer, T> callback)`
+- `Serialize<T>(T[] v, System.Action<Serializer, T> callback)`
 
 The `callback` is called for each element, so you can serialize the elements however you like.
 
 You can use the following method to serialize arrays of user-defined data structures:
-- `SerializeArray<T>(ISerializable<T>[] v)`
+- `Serialize<T>(ISerializable<T>[] v)`
 
 ## Dictionary serialization
 You can use the following methods to serialize `System.Collections.Generic.Dictionary`:
